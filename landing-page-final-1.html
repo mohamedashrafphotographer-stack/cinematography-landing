@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد أشرف - متخصص الإضاءة السينمائية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* ==================== NAV ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+            z-index: 1000;
+            padding: 1.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #fbbf24, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 span {
+            color: #fbbf24;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: black;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(217, 119, 6, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid #fbbf24;
+            color: #fbbf24;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .stats {
+            display: flex;
+            gap: 3rem;
+            padding-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #fbbf24;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-badge {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+        }
+
+        .image-badge span {
+            color: #fbbf24;
+        }
+
+        /* ==================== WHY ==================== */
+        .why-section {
+            padding: 5rem 2rem;
+            background: rgba(51, 65, 85, 0.3);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title span {
+            color: #fbbf24;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .why-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .why-card:hover {
+            border-color: rgba(251, 191, 36, 0.5);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .why-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .why-card:hover .why-icon {
+            transform: scale(1.2);
+        }
+
+        .why-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* ==================== SERVICES ==================== */
+        .services-section {
+            padding: 5rem 2rem;
+        }
+
+        .services-intro {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-card.featured {
+            background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(217, 119, 6, 0.4);
+        }
+
+        .service-card.featured .featured-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: black;
+            color: #fbbf24;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            white-space: nowrap;
+        }
+
+        .service-card:not(.featured) {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+        }
+
+        .service-card:not(.featured):hover {
+            border-color: rgba(251, 191, 36, 0.5);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .service-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .service-duration {
+            font-size: 0.9rem;
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        .service-card.featured .service-duration {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .service-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .service-card.featured .service-features li::before {
+            color: white;
+        }
+
+        .service-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-card.featured .service-btn {
+            background: black;
+            color: #fbbf24;
+        }
+
+        .service-card.featured .service-btn:hover {
+            background: #1e293b;
+        }
+
+        .service-card:not(.featured) .service-btn {
+            background: #d97706;
+            color: black;
+        }
+
+        .service-card:not(.featured) .service-btn:hover {
+            background: #f59e0b;
+        }
+
+        /* ==================== CTA ==================== */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: black;
+            border-top: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #fbbf24;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #fbbf24;
+        }
+
+        .footer-section p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(217, 119, 6, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: #64748b;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .service-card.featured {
+                transform: scale(1);
+            }
+
+            .image-wrapper img {
+                height: 300px;
+            }
+        }
+
+        /* ==================== SCROLLBAR ==================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #b45309;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🎬 محمد أشرف</div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>الإضاءة <span>السينمائية</span> الاحترافية</h1>
+                <p>حوّل فيديوهاتك من عادي إلى احترافي. أنا هنا لأساعدك تفهم الإضاءة بعمق وتطبقها بثقة مع خبرة أكتر من 10 سنوات.</p>
+
+                <div class="cta-buttons">
+                    <a href="https://wa.me/201556655615?text=مرحبا محمد، أنا عايز استشارة الإضاءة السينمائية" class="btn btn-primary" target="_blank">احجز استشارتك الآن</a>
+                    <a href="https://wa.me/201556655615" class="btn btn-secondary" target="_blank">📱 تواصل مباشر</a>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">مشروع ناجح</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">سنوات خبرة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">⭐</div>
+                        <div class="stat-label">موثق Canon & Nikon</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBwcGBwYGBAsJCAgKCAcHCg0KCgsFBAz/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgv/wAARCAB9AH0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlbaWmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="محمد أشرف">
+                    <div class="image-badge">
+                        <span>مصور احترافي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="why-section">
+        <div class="section-container">
+            <h2 class="section-title">لماذا <span>الإضاءة</span> مهمة؟</h2>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">🎥</div>
+                    <h3>الفرق الحقيقي</h3>
+                    <p>الفيديو الضعيف ليس بسبب المحتوى، بل الإضاءة هي الفارق الحقيقي والمؤثر.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🎬</div>
+                    <h3>احترافي 100%</h3>
+                    <p>إضاءة صحيحة = مشهد سينمائي فوري وانطباع احترافي لا يُنسى.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">💡</div>
+                    <h3>اختيار ذكي</h3>
+                    <p>معدات احترافية مناسبة لميزانيتك وأهدافك الفعلية والنتائج المطلوبة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section">
+        <div class="section-container">
+            <h2 class="section-title">💰 الخدمات والأسعار</h2>
+            <p class="services-intro">اختر الخدمة اللي تناسبك</p>
+
+            <div class="services-grid">
+                <div class="service-card featured">
+                    <div class="featured-badge">الأكثر طلباً ⭐</div>
+                    <h3 class="service-name">الاستشارة المتقدمة</h3>
+                    <div class="service-duration">ساعة واحدة</div>
+                    <div class="service-price">2000 جنيه</div>
+                    <ul class="service-features">
+                        <li>تخطيط إضاءة كامل</li>
+                        <li>نقاش معدات التصوير</li>
+                        <li>خطة عملية للتطبيق</li>
+                    </ul>
+                    <a href="https://wa.me/201556655615?text=أنا عايز الاستشارة المتقدمة" class="service-btn" target="_blank">احجز الآن</a>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">زيارة الموقع</h3>
+                    <div class="service-duration">تقييم شامل</div>
+                    <div class="service-price">5000+ جنيه</div>
+                    <ul class="service-features">
+                        <li>تحليل موقعك الفعلي</li>
+                        <li>تصميم الاستوديو كامل</li>
+                        <li>اختيار المعدات الدقيق</li>
+                        <li>تطبيق عملي مباشر</li>
+                    </ul>
+                    <a href="https://wa.me/201556655615?text=أنا عايز زيارة الموقع واستشارة شاملة" class="service-btn" target="_blank">احجز الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="section-container">
+            <h2>مستعد تبدأ <span style="color: #fbbf24;">الرحلة</span>؟</h2>
+            <p>احجز استشارتك الآن واحصل على خطة مخصصة لمشاريعك الفعلية</p>
+            <a href="https://wa.me/201556655615?text=مرحبا محمد، أنا مهتم بالاستشارات" class="btn btn-primary" target="_blank">احجز استشارتك الآن 🚀</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>📞 التواصل</h3>
+                    <a href="https://wa.me/201556655615" target="_blank">📱 واتس اب: 201556655615</a>
+                </div>
+                <div class="footer-section">
+                    <h3>🎯 الخدمات</h3>
+                    <a href="#services">الاستشارة المتقدمة</a>
+                    <a href="#services">زيارة الموقع</a>
+                </div>
+                <div class="footer-section">
+                    <h3>ℹ️ عن محمد أشرف</h3>
+                    <p>متخصص إضاءة سينمائية احترافية بخبرة 10+ سنوات. أعمالي موثقة من Canon و Nikon الرسمية. +500 مشروع ناجح.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 محمد أشرف. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
